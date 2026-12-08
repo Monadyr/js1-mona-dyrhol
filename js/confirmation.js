@@ -1,4 +1,4 @@
-"use strict";
+
 
 import { footerYear } from "./footer.js";
 

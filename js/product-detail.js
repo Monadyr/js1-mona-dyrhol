@@ -1,4 +1,4 @@
-"use strict";
+
 
 // ---IMPORT---
 import { allMovies, fetchMovies } from "./api.js";
@@ -16,11 +16,6 @@ const movieSection = document.querySelector(".movie-section");
  */
 function selectedMovie(movie) {
   productDetailInfo.innerHTML = "";
-
-  if (!movie) {
-    productDetailInfo.innerHTML = "<p class='error-msg'>Woops... No movie was found</p>";
-    return;
-  }
 
   const image = document.createElement("img");
   image.src = movie.image.url;
@@ -112,6 +107,13 @@ async function startSite() {
     const movieId = params.get("id");
 
     const movie = allMovies.find((movie) => movie.id === movieId);
+    // Moved movie check from selected movie.
+      // checking if the movie exists before accessing.
+    if (!movie) {
+      productDetailInfo.innerHTML = "<p class='error-msg'>Woops... No movie was found</p>";
+      movieSection.innerHTML= '';
+    return;
+    }
 
     selectedMovie(movie);
 
@@ -121,7 +123,8 @@ async function startSite() {
 
     footerYear();
   } catch (error) {
-    productDetailInfo.innerHTML = "<p class='error-msg'>Woops... No movie was found</p>";
+    productDetailInfo.innerHTML = "<p class='error-msg'>Woops... Something went wrong</p>";
+    movieSection.innerHTML = "";
   }
 }
 startSite();

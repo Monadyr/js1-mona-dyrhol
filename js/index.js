@@ -1,4 +1,4 @@
-"use strict";
+
 // IMPORT
 import { allMovies, fetchMovies } from "./api.js";
 import { renderMovies } from "./render.js";
@@ -75,6 +75,10 @@ async function startSite() {
     footerYear();
   } catch (error) {
     catchError.innerHTML = '<p id="catch-error">Something went wrong.. Please try again later.</p>';
+    newReleases.innerHTML = '';
+    trendingMovies.innerHTML = '';
+    categorySection.innerHTML = '';
+
   }
 }
 startSite();

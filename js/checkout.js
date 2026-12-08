@@ -1,12 +1,10 @@
-"use strict";
+
 
 import { loadCartFromStorage, fetchCart} from "./render-cart.js";
 import { footerYear } from "./footer.js";
+import { shippingAddress, priceSummary } from "./calculate-price.js";
 // --- DOM ---
 const cartList = document.querySelector(".cart-list");
-const subTotal = document.getElementById('subtotal');
-const shipping = document.getElementById('shipping');
-const total = document.getElementById('total');
 const country = document.getElementById('country');
 const checkoutForm = document.getElementById('checkout-form')
 // --- FUNCTION ---
@@ -64,56 +62,6 @@ function getCart(){
       cartList.appendChild(movieCard);
   })
 }
-/**
- * Estimate shipping cost based on country
- */
-const typeCountry = document.getElementById('typeCountry')
-function shippingAddress(){
-  const shippingRates = {
-      norway: 0,
-      sweden: 50,
-      denmark: 50,
-      finland: 50,
-      default: 200
-    };
-
-  const countryName = country.value;
-    typeCountry.hidden = true;
-    typeCountry.required = false;
-  if(countryName === ""){
-      return 0;
-    }
-
-    if(countryName === "other"){
-      typeCountry.hidden = false;
-      typeCountry.required = true;
-    }
-
-  return shippingRates[countryName] ?? shippingRates.default;
-}
-/**
- * Calculate price from products, shipping to total price. 
- */
-
-function priceSummary(){
-  let cart = fetchCart()
-  let shippingCost = shippingAddress()
-  
-  let totalSub = 0
-
-  cart.forEach((product) => {
-    if(product.onSale){
-      totalSub += product.discountedPrice * product.quantity;
-    }else{
-      totalSub += product.price * product.quantity;
-    }
-  })
-  const priceTotal = totalSub + shippingCost;
-
-  subTotal.textContent = `Kr. ${totalSub.toFixed(2)}`;
-  shipping.textContent = `Kr. ${shippingCost.toFixed(2)}`;
-  total.textContent = `Kr. ${priceTotal.toFixed(2)}`
-}
 
 // --- EVENT LISTENER ---
 country.addEventListener('change', () => {
@@ -124,8 +72,12 @@ country.addEventListener('change', () => {
  */
 checkoutForm.addEventListener('submit', (event)=>{
   event.preventDefault();
-
   const cart = fetchCart();
+// Check if cart is empty and show an alert
+  if(cart.length === 0){
+    alert('Cart is empty. Go back and add a product');
+    return;
+  }
 
   sessionStorage.setItem('order', JSON.stringify(cart));
   localStorage.removeItem('cart')

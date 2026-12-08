@@ -1,4 +1,4 @@
-"use strict";
+
 // --- IMPORT ---
 import { allMovies, fetchMovies } from "./api.js";
 import { renderMovies } from "./render.js";

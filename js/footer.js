@@ -1,4 +1,4 @@
-'use strict'
+
 /**
  * Get year for footer
  */

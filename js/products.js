@@ -1,4 +1,4 @@
-"use strict";
+
 // --- IMPORT ---
 import { allMovies, fetchMovies } from "./api.js";
 import { renderMovies } from "./render.js";
@@ -114,7 +114,7 @@ sortRating.addEventListener("change", () => {
 
 // --- CALL ---
 async function startSite() {
-  movieSection.innerHTML = '<div class="spinner" role="status" aria-live="polite"></div>'
+  movieSection.innerHTML = '<div class="spinner" role="status" aria-live="polite" aria-label="Loading product"></div>';
 
   try {
     await fetchMovies();

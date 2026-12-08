@@ -1,4 +1,4 @@
-'use strict'
+
 
 const cartCount = document.getElementById('cartCount');
 
@@ -34,7 +34,7 @@ function saveCartToStorage(){
   try{
    localStorage.setItem('cart', JSON.stringify(cart));
   }catch(error){
-    throw Error;
+    throw new Error('Something went wrong');
   }
 }
 
@@ -90,7 +90,7 @@ export function fetchCart(){
  * Remove item from cart and call it in button.addEventListener() in checkout.js.
  */
 export function removeFromCart(movieId, movieCard, cartQuantity, cartList){
-const matchingMovie = cart.find(movie => movie.id == movieId);  
+const matchingMovie = cart.find(movie => movie.id === movieId);  
 
 if(matchingMovie.quantity > 1){
   matchingMovie.quantity -= 1;

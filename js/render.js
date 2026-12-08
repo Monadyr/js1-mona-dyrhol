@@ -1,4 +1,4 @@
-'use strict'
+
 /**
  * Movie card
  */
@@ -7,7 +7,7 @@ export function renderMovies(moviesToRender, movieSection, productPath){
    movieSection.innerHTML = "";
 
     if(moviesToRender.length === 0){
-    movieSection.innerHTML = '<p class="error-msg">Woops... No movies were found. Try again later.</p>';
+    movieSection.innerHTML = '<p class="error-msg">No movies were found.</p>';
     return;
    }
 

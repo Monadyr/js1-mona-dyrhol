@@ -1,14 +1,20 @@
-"use strict";
+
 import {
   loadCartFromStorage,
   fetchCart,
   removeFromCart,
 } from "./render-cart.js";
 import { footerYear } from "./footer.js";
+import { priceSummary } from "./calculate-price.js";
 
 const cartList = document.querySelector(".cart-list");
 const checkoutBtn = document.querySelector(".checkout-btn");
-const checkoutBtnMsg = document.querySelector('.checkout-btn-msg')
+const checkoutBtnMsg = document.querySelector('.checkout-btn-msg');
+
+
+const subTotal = document.getElementById('subtotal');
+const shipping = document.getElementById('shipping');
+const total = document.getElementById('total');
 
 // --- FUNCTION ---
 /**
@@ -82,6 +88,7 @@ function displayCart() {
      */
     button.addEventListener("click", () => {
       removeFromCart(movie.id, movieCard, quantity, cartList);
+      priceSummary()
     });
   });
 }
@@ -104,6 +111,7 @@ async function startSite() {
   try {
     loadCartFromStorage();
     displayCart();
+    priceSummary();
     footerYear();
   } catch (error) {
     cartList.innerHTML='<p class="error-msg">Something went wrong, please try again later.</p>'

@@ -1,4 +1,4 @@
-'use strict'
+
 import { loadCartFromStorage } from "./render-cart.js";
 import { footerYear } from "./footer.js";
 
