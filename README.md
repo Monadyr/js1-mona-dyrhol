@@ -19,7 +19,7 @@ Data is fetch dynamically from Noroff Square Eyes API
 - View cart contents 
 - Calculate subtotal, shipping and total price
 
-## Technologies used
+## Built With
 
 The project is build with
 - HTML
@@ -29,13 +29,27 @@ The project is build with
 - LocalStorage
 - SessionStorage
 
-## Running the project
-
-Clone or download the repository and open the project using a local development server.
-
 ## Live Website
 
-https://monadyr.github.io/js1-mona-dyrhol/index.html
+[View Square Eyes](https://monadyr.github.io/js1-mona-dyrhol/index.html)
+
+## Getting Started
+### Installing
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Monadyr/js1-mona-dyrhol.git
+```
+
+No additional dependencies are required.
+
+### Running
+
+Open the project using a local development server, such as the Live Server extension in Visual Studio Code.
+
+An internet connection is required to fetch movie data from the API.
+
 
 ## AI_Log
 
@@ -53,9 +67,17 @@ AI was used for brainstorming, explaining JavaScript concepts, and debugging.
 - Generate text for terms and privacy page
 - For more detailed information about each AI interaction, see the AI usage log in the reflection report.
 
+## Contact
+
+[Mona Dyrhol – GitHub](https://github.com/Monadyr)
+
+## Acknowledgments
+- Noroff School of Technology and Digital Media.
+- Noroff API for providing product data
+
 ## Author
 
 Mona Dyrhol
 
-## License
+## Project Purpose
 This project is for educational purposes.
